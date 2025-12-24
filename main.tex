@@ -1,0 +1,268 @@
+\documentclass{ifsp-ads} % Classe customizada do IFSP
+
+% ------------------------------------------------------------------------
+% 1. PACOTES ESSENCIAIS
+% ------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}     % Codificação do arquivo (acentos)
+\usepackage[T1]{fontenc}        % Seleção de códigos de fonte (CRUCIAL NO LINUX)
+\usepackage{lmodern}            % Fonte Latin Modern (Substitui Helvetica problemática)
+\usepackage{indentfirst}        % Indenta o primeiro parágrafo de cada seção
+\usepackage{color}              % Controle das cores
+\usepackage{graphicx}           % Inclusão de gráficos
+\usepackage{microtype}          % Melhora a justificação do texto
+
+% --- Configurações de Citações ---
+\usepackage[brazilian,hyperpageref]{backref} % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}   % Citações padrão ABNT (Autor-Data)
+
+% ------------------------------------------------------------------------
+% 2. DADOS DO TRABALHO (Preencha aqui)
+% ------------------------------------------------------------------------
+\titulo{Título do TCC: Subtítulo se Houver}
+\autor{Seu Nome Completo}
+\local{Jacareí - SP}
+\data{2025}
+\orientador{Prof. Dr. Nome do Orientador}
+\coorientador{Prof. Me. Nome do Coorientador (Opcional)}
+\instituicao{Instituto Federal de São Paulo}
+\tipotrabalho{Trabalho de Conclusão de Curso (TCC)}
+\preambulo{Trabalho de Conclusão de Curso apresentado ao Instituto Federal de São Paulo - Campus Jacareí, como requisito parcial para obtenção do título de Tecnólogo em Análise e Desenvolvimento de Sistemas.}
+
+% ------------------------------------------------------------------------
+% 3. CONFIGURAÇÕES DE PDF (Links e Cores)
+% ------------------------------------------------------------------------
+\hypersetup{
+    pdftitle={\imprimirtitulo},
+    pdfauthor={\imprimirautor},
+    colorlinks=true,       % true: links coloridos; false: links em caixas
+    linkcolor=black,       % Cor dos links internos (sumário, figuras) - PRETO para impressão
+    citecolor=black,       % Cor das citações bibliográficas
+    filecolor=black,       % Cor dos links para arquivos
+    urlcolor=black,        % Cor dos links para URLs
+    bookmarksdepth=4
+}
+
+% ------------------------------------------------------------------------
+% 4. INÍCIO DO DOCUMENTO
+% ------------------------------------------------------------------------
+\begin{document}
+
+% Retira espaço extra obsoleto entre as frases
+\frenchspacing 
+
+% ========================================================================
+% ELEMENTOS PRÉ-TEXTUAIS (Antes dos Capítulos)
+% ========================================================================
+
+% --- Capa e Folha de Rosto ---
+\imprimircapa
+\imprimirfolhaderosto*
+
+% --- Ficha Catalográfica (Geralmente fornecida pela biblioteca) ---
+% Para o template, deixamos em branco ou simulamos
+\begin{fichacatalografica}
+    \vspace*{\fill}
+    \begin{center}
+    \fbox{\begin{minipage}[c][8cm]{13.5cm}
+    \small
+    \imprimirautor
+    
+    \hspace{0.5cm} \imprimirtitulo  / \imprimirautor. --
+    \imprimirlocal, \imprimirdata-
+    
+    \hspace{0.5cm} \pageref{LastPage} p. : il. (algumas color.) ; 30 cm.
+    
+    \hspace{0.5cm} \imprimirorientadorRotulo~\imprimirorientador\\
+    
+    \hspace{0.5cm}
+    \parbox[t]{\textwidth}{\imprimirtipotrabalho~--~\imprimirinstituicao,
+    \imprimirdata.}\\
+    
+    \hspace{0.5cm}
+        1. Palavra-chave1.
+        2. Palavra-chave2.
+        I. Orientador.
+        II. Instituto Federal de São Paulo.
+        III. Título.
+    \end{minipage}}
+    \end{center}
+\end{fichacatalografica}
+
+% --- Folha de Aprovação (Assinaturas da Banca) ---
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\ABNTEXchapterfont\large\imprimirautor}
+
+    \vspace*{\fill}\vspace*{\fill}
+    \begin{center}
+      \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+    \end{center}
+    \vspace*{\fill}
+    
+    Este trabalho foi julgado adequado para obtenção do título de Tecnólogo em 
+    Análise e Desenvolvimento de Sistemas e aprovado em sua forma final pelo 
+    Curso de Tecnologia em Análise e Desenvolvimento de Sistemas do 
+    Instituto Federal de São Paulo.
+    
+    \vspace*{0.5cm}
+    \textbf{\imprimirlocal, \today} % Data de aprovação
+    \vspace*{1cm}
+  \end{center}
+  
+  \assinatura{\textbf{\imprimirorientador} \\ Orientador} 
+  \assinatura{\textbf{Prof. Dr. Convidado 1} \\ IFSP - Campus Jacareí}
+  \assinatura{\textbf{Prof. Me. Convidado 2} \\ Instituição Externa}
+\end{folhadeaprovacao}
+
+% --- Dedicatória (Opcional) ---
+\begin{dedicatoria}
+   \vspace*{\fill}
+   \centering
+   \noindent
+   \textit{Dedico este trabalho aos meus pais e amigos,\\
+   pelo apoio incondicional durante esta jornada.} \vspace*{3cm}
+\end{dedicatoria}
+
+% --- Agradecimentos (Opcional) ---
+\begin{agradecimentos}
+Agradeço primeiramente a...
+
+Ao meu orientador, pela paciência e condução...
+
+Aos colegas do curso de ADS...
+\end{agradecimentos}
+
+% --- Epígrafe (Opcional) ---
+\begin{epigrafe}
+    \vspace*{\fill}
+    \begin{flushright}
+        \textit{"A única maneira de fazer um ótimo trabalho é amar o que você faz."\\
+        (Steve Jobs)}
+    \end{flushright}
+\end{epigrafe}
+
+% --- Resumo em Português ---
+\setlength{\absparsep}{18pt} 
+\begin{resumo}
+ O resumo deve ressaltar o objetivo, o método, os resultados e as conclusões do documento. A ordem e a extensão destes itens dependem do tipo de resumo (informativo ou indicativo) e do tratamento que cada item recebe no documento original. O resumo deve ser composto de uma sequência de frases concisas, afirmativas e não de enumeração de tópicos.
+ \vspace{\onelineskip}
+ 
+ \noindent
+ \textbf{Palavras-chave}: Python. Inteligência Artificial. Desenvolvimento Web.
+\end{resumo}
+
+% --- Resumo em Inglês (Abstract) ---
+\begin{resumo}[Abstract]
+ \begin{otherlanguage*}{english}
+   The abstract should highlight the objective, method, results, and conclusions of the document. It must be composed of a sequence of concise, affirmative sentences.
+   \vspace{\onelineskip}
+ 
+   \noindent
+   \textbf{Keywords}: Python. Artificial Intelligence. Web Development.
+ \end{otherlanguage*}
+\end{resumo}
+
+% --- Listas Automáticas ---
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% --- Lista de Siglas (Manual) ---
+\begin{siglas}
+  \item[ADS] Análise e Desenvolvimento de Sistemas
+  \item[API] Application Programming Interface
+  \item[IFSP] Instituto Federal de São Paulo
+  \item[TCC] Trabalho de Conclusão de Curso
+\end{siglas}
+
+% --- Sumário ---
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ========================================================================
+% ELEMENTOS TEXTUAIS (Capítulos)
+% ========================================================================
+\textual
+
+% ----------------------------------------------------------
+\chapter{Introdução}
+% ----------------------------------------------------------
+A introdução deve situar o leitor no contexto do trabalho. Aqui você descreve o cenário atual.
+
+\section{Problema de Pesquisa}
+Qual é a dor ou o problema que seu software ou pesquisa resolve?
+
+\section{Objetivos}
+\subsection{Objetivo Geral}
+Desenvolver uma aplicação para...
+\subsection{Objetivos Específicos}
+\begin{itemize}
+    \item Levantar requisitos...
+    \item Modelar o banco de dados...
+    \item Implementar a interface em React...
+\end{itemize}
+
+\section{Justificativa}
+Por que este trabalho é importante?
+
+% ----------------------------------------------------------
+\chapter{Referencial Teórico}
+% ----------------------------------------------------------
+Aqui você cita os autores. Segundo \citeonline{rocha2005}, o desenvolvimento de sistemas requer planejamento. Já para \citeonline{turing1950}, a inteligência computacional é um marco.
+
+\section{Tecnologias Utilizadas}
+Descreva o Python, Django, React, etc.
+
+% ----------------------------------------------------------
+\chapter{Metodologia}
+% ----------------------------------------------------------
+Como o trabalho foi realizado? Foi uma pesquisa bibliográfica? Um estudo de caso? Desenvolvimento de software (Metodologia Ágil/Scrum)?
+
+% ----------------------------------------------------------
+\chapter{Resultados e Discussão}
+% ----------------------------------------------------------
+Aqui você mostra as telas do sistema, gráficos de desempenho ou tabelas comparativas.
+
+% Exemplo de figura
+\begin{figure}[htb]
+    \caption{\label{fig_exemplo}Exemplo de Gráfico}
+    \begin{center}
+        \includegraphics[scale=1]{./imagens/imagem_placeholder.jpg}
+        % \fbox{\Huge Local da Imagem} % Placeholder
+    \end{center}
+    \legend{Fonte: O Autor (2025)}
+\end{figure}
+
+% ----------------------------------------------------------
+\chapter{Conclusão}
+% ----------------------------------------------------------
+Retome os objetivos e diga se foram alcançados. Sugira trabalhos futuros.
+
+% ========================================================================
+% ELEMENTOS PÓS-TEXTUAIS
+% ========================================================================
+\postextual
+
+% --- Referências Bibliográficas ---
+\bibliography{referencias} % Nome do arquivo .bib (sem a extensão)
+
+% --- Apêndices (Textos criados por você) ---
+\begin{apendicesenv}
+\partapendices
+\chapter{Código Fonte Principal}
+Aqui você pode colocar trechos de código relevantes criados por você.
+\end{apendicesenv}
+
+% --- Anexos (Documentos de terceiros) ---
+\begin{anexosenv}
+\partanexos
+\chapter{Documentação da API do Google}
+Caso necessário, coloque documentos externos aqui.
+\end{anexosenv}
+
+\end{document}
