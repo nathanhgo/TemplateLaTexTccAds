@@ -1,31 +1,35 @@
 %% ifsp-ads.cls
 %% Classe customizada para TCC ADS - IFSP Jacareí
-%% Baseada no abntex2
-%% Autor: Especialista TI (Gemini)
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ifsp-ads}[2025/12/24 v1.0 Modelo TCC IFSP Jacarei]
+\ProvidesClass{ifsp-ads}[Modelo TCC IFSP Jacarei]
 
-% --- 1. Herança da Classe Base ---
-% Passamos as opções padrão: A4, fonte 12pt, anverso e verso (twoside) ou apenas anverso (oneside)
+% --- 1. Repasse de Opções para abntex2 ---
+\DeclareOption*{%
+  \PassOptionsToClass{\CurrentOption}{abntex2}%
+}
+\ProcessOptions\relax
 \LoadClass[
 	12pt,
 	openright,
-	oneside,      % O manual sugere impressão só frente em alguns pontos, mas anverso/verso em paginação. Ajuste conforme necessidade.
+	oneside, % Imprime apenas frente (comum em TCCs digitais/monografias)
 	a4paper,
 	english,
 	brazil
 ]{abntex2}
 
-% --- 2. Tipografia (Fonte Arial/Helvetica) ---
-% O manual exige Arial tamanho 12 
-\RequirePackage[scaled]{helvet}
+% --- Pacotes Fundamentais ---
+\RequirePackage[scaled]{helvet} % Fonte Arial (clone Helvetica)
 \renewcommand*\familydefault{\sfdefault}
 \RequirePackage[T1]{fontenc}
-
-% --- 3. Margens (Override ABNT) ---
-% O manual exige 3cm em TODAS as margens 
 \RequirePackage{geometry}
+\RequirePackage{lastpage} 
+\RequirePackage{amsmath}
+\RequirePackage{listings} 
+\RequirePackage{xcolor}
+\RequirePackage{graphicx} % Para imagens (Logo)
+
+% --- Configuração de Margens (3cm todas) ---
 \geometry{
     left=3cm,
     top=3cm,
@@ -33,37 +37,94 @@
     bottom=3cm
 }
 
-% --- 4. Configurações de Capa Customizada ---
-% Baseado na página 1 do manual 
-\renewcommand{\imprimircapa}{%
-  \begin{capa}%
-    \center
-    {\ABNTEXchapterfont\bfseries\MakeUppercase{Instituto Federal de Educação, Ciência e Tecnologia de São Paulo}} \\
-    {\ABNTEXchapterfont\bfseries\MakeUppercase{Câmpus Jacareí}} \\
-    \vspace{4cm}
+% --- Configuração de Espaçamentos ---
+\setlength{\parskip}{0.2cm} 
+\setlength{\parindent}{1.25cm} 
 
-    {\ABNTEXchapterfont\bfseries\Large\MakeUppercase{\imprimirtitulo}} \\
-    \vspace{2cm}
-
-    {\large\imprimirautor} \\
-    \vfill
-
-    {\bfseries\large\imprimirlocal} \\
-    {\bfseries\large\imprimirdata}
-    \vspace*{1cm}
-  \end{capa}
+% --- Ajuste de Nomes das Listas ---
+\addto\captionsbrazil{%
+  \renewcommand{\listfigurename}{Lista de Figuras}
+  \renewcommand{\listtablename}{Lista de Tabelas}
+  \renewcommand{\bibname}{Referências Bibliográficas}
+  \renewcommand{\indexname}{Índice}
 }
 
-% --- 5. Folha de Rosto Customizada ---
-% Ajuste do preâmbulo automático para ADS
-\preambulo{Trabalho de Conclusão do Curso de Graduação Tecnólogo em Análise e Desenvolvimento de Sistemas, orientado pelo(a) \imprimirorientador.}
+% --- Configuração de Legendas ---
+\RequirePackage{caption}
+\captionsetup{font=small, labelfont=bf, singlelinecheck=false, justification=centering}
 
-% --- 6. Ajuste de Cabeçalhos e Numeração ---
-% O manual pede numeração reiniciando em 1 na introdução 
-% Vamos criar um hook para o comando \textual
+\newcommand{\fontepropria}{
+    \fonte{Elaborado pelo autor (\imprimirdata).}
+}
+
+% --- Configuração para Códigos com suporte a UTF-8 ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize, 
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=t,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1 {Á}{{\'A}}1 {Ã}{{\~A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+\lstset{style=mystyle}
+
+% -- Customização da Folha de Rosto ---
+\makeatletter
+\renewcommand{\folhaderostocontent}{
+
+  \includegraphics[width=5cm]{imagens/logo_ifsp.jpeg} \\
+  \vspace{0.5cm}
+
+  \begin{center}
+    {\ABNTEXchapterfont\bfseries\Large\MakeUppercase{\imprimirtitulo}}
+    \vspace*{\fill}
+  \end{center}
+
+  \begin{flushright}
+    {\ABNTEXchapterfont\large\imprimirautor}
+  \end{flushright}
+
+  \begin{center}
+    \abntex@ifnotempty{\imprimirpreambulo}{%
+      \hspace{.45\textwidth}
+      \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+      \end{minipage}%
+      \vspace*{\fill}
+    }%
+
+    \vspace*{\fill}
+    {IFSP} \\
+    {\large\imprimirlocal} \\
+    {\large\imprimirdata}
+    \vspace*{1cm}
+  \end{center}
+}
+\makeatother
+
+% --- Referências ---
 \let\oldtextual\textual
 \renewcommand{\textual}{%
   \oldtextual%
-  \pagenumbering{arabic}% Reinicia contagem
-  \setcounter{page}{1}% Força o número 1
+  \pagestyle{simple}%
+  \aliaspagestyle{chapter}{simple}%
 }
