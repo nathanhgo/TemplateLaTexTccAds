@@ -40,6 +40,9 @@
 % --- Configuração de Espaçamentos ---
 \setlength{\parskip}{0.2cm} 
 \setlength{\parindent}{1.25cm} 
+\DoubleSpacing % Espaçamento 1.5 ou duplo conforme solicitado
+\setlength{\afterchapskip}{2\baselineskip} % Espaço após capítulos
+\setlength{\aftersecskip}{\baselineskip}   % Espaço após seções
 
 % --- Ajuste de Nomes das Listas ---
 \addto\captionsbrazil{%
@@ -86,20 +89,61 @@
 }
 \lstset{style=mystyle}
 
+% -- Customização da Capa ---
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \noindent
+    \begin{minipage}[t]{0.15\textwidth}
+      \includegraphics[width=2.5cm]{imagens/logo_ifsp.jpeg}
+    \end{minipage}
+    \begin{minipage}[t]{0.8\textwidth}
+      \vspace{0.2cm}
+      \textbf{\textsf{INSTITUTO FEDERAL}}\\
+      \textsf{São Paulo}\\
+      \textsf{Câmpus Jacareí}
+    \end{minipage}
+
+    \vfill
+    \begin{center}
+      {\ABNTEXchapterfont\Large\bfseries\MakeUppercase{\imprimirtitulo}}
+    \end{center}
+    \vfill
+
+    \begin{flushright}
+      {\large\imprimirautor}
+    \end{flushright}
+
+    \vfill
+    \begin{center}
+      IFSP\\
+      Jacareí\\
+      \imprimirdata
+    \end{center}
+  \end{capa}
+}
+
 % -- Customização da Folha de Rosto ---
 \makeatletter
 \renewcommand{\folhaderostocontent}{
-
-  \includegraphics[width=5cm]{imagens/logo_ifsp.jpeg} \\
-  \vspace{0.5cm}
+  \noindent
+  \begin{minipage}[t]{0.15\textwidth}
+    \includegraphics[width=2.5cm]{imagens/logo_ifsp.jpeg}
+  \end{minipage}
+  \begin{minipage}[t]{0.8\textwidth}
+    \vspace{0.2cm}
+    \textbf{\textsf{INSTITUTO FEDERAL}}\\
+    \textsf{São Paulo}\\
+    \textsf{Câmpus Jacareí}
+  \end{minipage}
 
   \begin{center}
-    {\ABNTEXchapterfont\bfseries\Large\MakeUppercase{\imprimirtitulo}}
+    \vspace{2cm}
+    {\ABNTEXchapterfont\Large\bfseries\MakeUppercase{\imprimirtitulo}}
     \vspace*{\fill}
   \end{center}
 
   \begin{flushright}
-    {\ABNTEXchapterfont\large\imprimirautor}
+    {\large\imprimirautor}
   \end{flushright}
 
   \begin{center}
@@ -113,18 +157,26 @@
     }%
 
     \vspace*{\fill}
-    {IFSP} \\
-    {\large\imprimirlocal} \\
-    {\large\imprimirdata}
+    IFSP\\
+    Jacareí\\
+    \imprimirdata
     \vspace*{1cm}
   \end{center}
 }
 \makeatother
 
 % --- Referências ---
+\let\oldpretextual\pretextual
+\renewcommand{\pretextual}{%
+  \oldpretextual%
+  \pagenumbering{arabic}%
+  \pagestyle{plain}%
+  \aliaspagestyle{chapter}{plain}%
+}
+
 \let\oldtextual\textual
 \renewcommand{\textual}{%
   \oldtextual%
-  \pagestyle{simple}%
-  \aliaspagestyle{chapter}{simple}%
+  \pagestyle{plain}%
+  \aliaspagestyle{chapter}{plain}%
 }
